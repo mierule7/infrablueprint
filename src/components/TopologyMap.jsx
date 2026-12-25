@@ -48,7 +48,7 @@ const baseEdges = [
 
 const nodeTypes = { custom: CustomNode };
 
-export default function TopologyMap({ step, visibleNodes }) {
+export default function TopologyMap({ step, visibleNodes, onPick }) {
   const nodesToShow = visibleNodes 
     ? baseNodes.filter(n => visibleNodes.includes(n.id)) 
     : baseNodes;
@@ -76,7 +76,8 @@ export default function TopologyMap({ step, visibleNodes }) {
       nodes={styledNodes} 
       edges={styledEdges} 
       nodeTypes={nodeTypes} 
-      fitView 
+      fitView
+      onNodeClick={(_, node) => onPick(node.id)}
       proOptions={{ hideAttribution: true }}
     >
       <Background color="#1f2937" gap={20} />

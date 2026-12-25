@@ -1,16 +1,12 @@
 import { useStore } from './store';
 import { useState } from 'react';
 import { topics } from './data/index'; // Import the module menu
-import TopologyMap from './components/TopologyMap';
-import Timeline from './components/Timeline';
-import Inspector from './components/Inspector';
+import Guide from './components/Guide';
 import ExamMode from './components/ExamMode';
-import { ReactFlowProvider } from '@xyflow/react';
 
 function App() {
   const [selectedModuleId, setSelectedModuleId] = useState(1);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [mode, setMode] = useState('learn');
 
   const completedModules = useStore((state) => state.completedModules);
@@ -18,20 +14,18 @@ function App() {
 
   const allModules = topics.flatMap(topic => topic.modules);
   const currentModule = allModules.find(m => m.id === selectedModuleId);
-  const currentStep = currentModule.data.steps[currentStepIndex];
 
   // Reset the view when the user changes the module
   const handleModuleChange = (e) => {
     setSelectedModuleId(Number(e.target.value));
     setCurrentStepIndex(0);
     setMode('learn');
-    setIsPlaying(false);
   };
 
   if (mode === 'exam') {
      return (
        <div className="h-screen w-screen flex flex-col bg-gray-900 text-white font-mono">
-         <header className="p-4 border-b border-gray-700 flex justify-between items-center">
+         <header className="p-4 border-b border-gray-700 flex flex-wrap gap-2 justify-between items-center">
            <h1 className="text-xl font-bold text-blue-400">InfraBlueprint: Exam Mode</h1>
            <button onClick={() => setMode('learn')} className="text-gray-400 hover:text-white">✕ Exit Exam</button>
          </header>
@@ -48,8 +42,8 @@ function App() {
 
   return (
     <div className="h-screen w-screen flex flex-col bg-gray-900 text-white font-mono">
-         <header className="p-4 border-b border-gray-700 flex justify-between items-center">
-     <div className="flex items-center gap-4">
+         <header className="p-4 border-b border-gray-700 flex flex-wrap gap-2 justify-between items-center">
+     <div className="flex flex-wrap items-center gap-4">
        <h1 className="text-xl font-bold text-blue-400">InfraBlueprint</h1>
        
        <select 
@@ -76,40 +70,16 @@ function App() {
        <div className="text-sm text-gray-400">
          Progress: <span className="text-green-400 font-bold">{completedModules.length}</span> / {topics.reduce((acc, t) => acc + t.modules.filter(m => m.data !== null).length, 0)} Modules
        </div>
-
-       {currentStepIndex === currentModule.data.steps.length - 1 && (
-         <button 
-           onClick={() => setMode('exam')}
-           className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded font-bold animate-pulse"
-         >
-           🎓 Take Exam
-         </button>
-       )}
      </div>
    </header>
 
-      <div className="flex-1 grid grid-rows-2 grid-cols-2 gap-2 p-2 overflow-hidden">
-        <div className="col-span-2 row-span-1 bg-gray-800 rounded-lg border border-gray-700">
-          <ReactFlowProvider>
-            <TopologyMap 
-            step={currentStep} 
-            visibleNodes={currentModule.data.visibleNodes}
-            />
-          </ReactFlowProvider>
-        </div>
-        <div className="col-span-1 row-span-1 bg-gray-800 rounded-lg border border-gray-700">
-          <Timeline
-            steps={currentModule.data.steps}
-            currentIndex={currentStepIndex}
-            onSelectStep={setCurrentStepIndex}
-            isPlaying={isPlaying}
-            setIsPlaying={setIsPlaying}
-          />
-        </div>
-        <div className="col-span-1 row-span-1 bg-gray-800 rounded-lg border border-gray-700">
-          <Inspector step={currentStep} />
-        </div>
-      </div>
+      <Guide
+        key={currentModule.id}
+        data={currentModule.data}
+        index={currentStepIndex}
+        setIndex={setCurrentStepIndex}
+        onQuiz={() => setMode('exam')}
+      />
     </div>
   );
 }

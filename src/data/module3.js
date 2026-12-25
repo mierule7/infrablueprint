@@ -1,12 +1,12 @@
 export const module3Data = {
   title: "Module 3: DevSecOps - Secure Secret Management",
-  visibleNodes: ["laptop", "github", "repo-server", "app-controller", "k8s-api", "eso", "pod"],
+  visibleNodes: ["laptop", "github", "repo-server", "app-controller", "k8s-api", "eso", "vault", "pod"],
   steps: [
     {
       id: 1,
       time: "T+0.00s",
-      title: "Committing the ExternalSecret",
-      lesson: "The developer commits an ExternalSecret YAML. Notice it contains NO actual passwords, just a reference.",
+      title: "Save a note, not the password",
+      lesson: "You save a note to Git saying where the password lives. The password itself is not in it.",
       activeNodes: ["laptop", "github"],
       activeEdge: "laptop-github",
       inspector: { 
@@ -18,8 +18,8 @@ export const module3Data = {
     {
       id: 2,
       time: "T+0.50s",
-      title: "ArgoCD Syncs the CRD",
-      lesson: "ArgoCD detects the new file and applies the ExternalSecret Custom Resource to the cluster.",
+      title: "Deliver the note",
+      lesson: "ArgoCD copies that note into Kubernetes.",
       activeNodes: ["repo-server", "app-controller", "k8s-api"],
       activeEdge: "controller-k8s",
       inspector: { 
@@ -31,8 +31,8 @@ export const module3Data = {
     {
       id: 3,
       time: "T+1.20s",
-      title: "ESO Fetches from Vault",
-      lesson: "The External Secrets Operator (ESO) sees the new resource, authenticates with Vault, and fetches the real password securely.",
+      title: "Fetch from the safe",
+      lesson: "A helper called ESO reads the note and gets the password from Vault, a digital safe.",
       activeNodes: ["k8s-api", "eso", "vault"],
       activeEdge: "eso-vault",
       inspector: { 
@@ -44,8 +44,8 @@ export const module3Data = {
     {
       id: 4,
       time: "T+1.50s",
-      title: "Generating the K8s Secret",
-      lesson: "ESO creates a standard Kubernetes Secret containing the real password. The secret never touches Git.",
+      title: "Store it in the cluster",
+      lesson: "ESO puts the password in a Kubernetes Secret. It never goes into Git.",
       activeNodes: ["eso", "k8s-api"],
       activeEdge: "k8s-eso",
       inspector: { 
@@ -57,8 +57,8 @@ export const module3Data = {
     {
       id: 5,
       time: "T+2.00s",
-      title: "Pod Mounts the Secret",
-      lesson: "The application Pod starts and securely mounts the secret as an environment variable.",
+      title: "App uses it",
+      lesson: "Your app starts and reads the password from the Secret.",
       activeNodes: ["eso", "pod"],
       activeEdge: "eso-pod",
       inspector: { 

@@ -3,6 +3,10 @@ import { useState } from 'react';
 
 export default function ExamMode({ examData, moduleId, onExit }) {
   const saveExamResult = useStore((state) => state.saveExamResult);
+  const [questions] = useState(() => examData.map(q => {
+    const options = q.options.map((text, i) => ({ text, ok: i === q.correct })).sort(() => Math.random() - 0.5);
+    return { ...q, options: options.map(o => o.text), correct: options.findIndex(o => o.ok) };
+  }));
   const [currentQ, setCurrentQ] = useState(0);
   const [score, setScore] = useState(0);
   const [selected, setSelected] = useState(null);
@@ -12,17 +16,18 @@ export default function ExamMode({ examData, moduleId, onExit }) {
   const handleAnswer = (index) => {
     setSelected(index);
     setShowResult(true);
-    if (index === examData[currentQ].correct) {
+    if (index === questions[currentQ].correct) {
       setScore(score + 1);
     }
   };
 
   const nextQuestion = () => {
-    if (currentQ < examData.length - 1) {
+    if (currentQ < questions.length - 1) {
       setCurrentQ(currentQ + 1);
       setSelected(null);
       setShowResult(false);
     } else {
+      saveExamResult(moduleId, score, questions.length);
       setFinished(true);
     }
   };
@@ -34,18 +39,15 @@ export default function ExamMode({ examData, moduleId, onExit }) {
         
         {/* Simplified text to avoid quote errors */}
         <p className="text-xl text-gray-300 mb-6">
-          You scored <b className="text-blue-400">{score}</b> out of <b className="text-blue-400">{examData.length}</b>
+          You scored <b className="text-blue-400">{score}</b> out of <b className="text-blue-400">{questions.length}</b>
         </p>
         
         <div className="text-6xl mb-8">
-          {score === examData.length ? '🏆' : score > 0 ? '👍' : '📚'}
+          {score === questions.length ? '🏆' : score > 0 ? '👍' : '📚'}
         </div>
         
         <button 
-          onClick={() => {
-            saveExamResult(moduleId, score, examData.length);
-            onExit();
-          }} 
+          onClick={onExit} 
           className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-bold"
         >
           Back to Learning
@@ -54,7 +56,7 @@ export default function ExamMode({ examData, moduleId, onExit }) {
     );
   }
 
-  const question = examData[currentQ];
+  const question = questions[currentQ];
 
   return (
     <div className="h-full flex flex-col p-6 overflow-y-auto">
@@ -63,7 +65,7 @@ export default function ExamMode({ examData, moduleId, onExit }) {
         <button onClick={onExit} className="text-gray-400 hover:text-white text-sm">✕ Exit Exam</button>
       </div>
 
-      <div className="mb-2 text-sm text-gray-400">Question {currentQ + 1} of {examData.length}</div>
+      <div className="mb-2 text-sm text-gray-400">Question {currentQ + 1} of {questions.length}</div>
       <h3 className="text-2xl font-bold text-white mb-8">{question.question}</h3>
 
       <div className="space-y-4 flex-1">
@@ -100,7 +102,7 @@ export default function ExamMode({ examData, moduleId, onExit }) {
           onClick={nextQuestion}
           className="mt-8 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-bold w-full"
         >
-          {currentQ === examData.length - 1 ? 'See Results' : 'Next Question'}
+          {currentQ === questions.length - 1 ? 'See Results' : 'Next Question'}
         </button>
       )}
     </div>

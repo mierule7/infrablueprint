@@ -1,5 +1,10 @@
-import SyntaxHighlighter from 'react-syntax-highlighter';
+import SyntaxHighlighter from 'react-syntax-highlighter/dist/esm/light';
+import bash from 'react-syntax-highlighter/dist/esm/languages/hljs/bash';
+import yaml from 'react-syntax-highlighter/dist/esm/languages/hljs/yaml';
+import json from 'react-syntax-highlighter/dist/esm/languages/hljs/json';
 import { atomOneDark } from 'react-syntax-highlighter/dist/esm/styles/hljs';
+
+Object.entries({ bash, yaml, json }).forEach(([name, lang]) => SyntaxHighlighter.registerLanguage(name, lang));
 
 export default function Inspector({ step }) {
   if (!step?.inspector) return <div className="p-4 text-gray-500">Select a step to inspect.</div>;

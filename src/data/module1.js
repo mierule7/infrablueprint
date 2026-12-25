@@ -5,8 +5,8 @@ export const module1Data = {
     {
       id: 1,
       time: "T+0.00s",
-      title: "The Trigger (Git Commit)",
-      lesson: "In GitOps, Git is the single source of truth. The desired state is defined here.",
+      title: "You save a change",
+      lesson: "You write down what you want and save it to Git. Git is the master copy.",
       activeNodes: ["laptop", "github"],
       activeEdge: "laptop-github",
       inspector: { type: "yaml", title: "deployment.yaml", code: `apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: payment-service\nspec:\n  replicas: 3 # Changed from 2` }
@@ -14,8 +14,8 @@ export const module1Data = {
     {
       id: 2,
       time: "T+0.15s",
-      title: "The Wake-Up Call (Webhook)",
-      lesson: "ArgoCD can poll Git, but a webhook makes it instant.",
+      title: "Git rings the doorbell",
+      lesson: "GitHub sends ArgoCD a message (a webhook) so it doesn't have to wait and check.",
       activeNodes: ["github", "repo-server"],
       activeEdge: "github-repo",
       inspector: { type: "json", title: "Webhook Payload", code: `{\n  "ref": "refs/heads/main",\n  "head_commit": { "id": "8f3a1b" }\n}` }
@@ -23,8 +23,8 @@ export const module1Data = {
     {
       id: 3,
       time: "T+0.80s",
-      title: "Drift Detection",
-      lesson: "The Application Controller compares Git vs Live cluster.",
+      title: "Spot the difference",
+      lesson: "ArgoCD compares what Git says with what is actually running.",
       activeNodes: ["app-controller"],
       activeEdge: "repo-controller",
       inspector: { type: "bash", title: "State Diff", code: `- Live:    replicas: 2\n+ Desired: replicas: 3` }
@@ -32,8 +32,8 @@ export const module1Data = {
     {
       id: 4,
       time: "T+1.10s",
-      title: "The Reconciliation (Sync)",
-      lesson: "ArgoCD sends a PATCH request to the K8s API.",
+      title: "Fix the difference",
+      lesson: "ArgoCD asks Kubernetes to make the running app match Git.",
       activeNodes: ["app-controller", "k8s-api"],
       activeEdge: "controller-k8s",
       inspector: { type: "bash", title: "K8s API Request", code: `PATCH /apis/apps/v1/deployments/payment-service\nAuthorization: Bearer eyJhbGc...` }
@@ -41,8 +41,8 @@ export const module1Data = {
     {
       id: 5,
       time: "T+2.50s",
-      title: "Verification",
-      lesson: "Kubelet starts the new Pod. ArgoCD confirms Healthy.",
+      title: "Check it worked",
+      lesson: "Kubernetes starts the new copy of your app. ArgoCD marks it Healthy.",
       activeNodes: ["k8s-api", "worker"],
       activeEdge: "k8s-worker",
       inspector: { type: "yaml", title: "ArgoCD Status", code: `status:\n  sync: Synced\n  health: Healthy` }

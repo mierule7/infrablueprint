@@ -5,8 +5,8 @@ export const module2Data = {
     {
       id: 1,
       time: "T+0.00s",
-      title: "Deploying the Root App",
-      lesson: "Instead of managing 50 apps manually, we deploy one 'Root' application in ArgoCD.",
+      title: "Add one parent app",
+      lesson: "Instead of setting up 50 apps by hand, you set up one parent app.",
       activeNodes: ["laptop", "github"],
       activeEdge: "laptop-github",
       inspector: { 
@@ -18,8 +18,8 @@ export const module2Data = {
     {
       id: 2,
       time: "T+0.50s",
-      title: "Scanning the Directory",
-      lesson: "ArgoCD looks at the '/apps' folder in Git to find other Application YAML files.",
+      title: "Read the list",
+      lesson: "The parent app looks in a Git folder for the list of child apps.",
       activeNodes: ["github", "repo-server"],
       activeEdge: "github-repo",
       inspector: { 
@@ -31,8 +31,8 @@ export const module2Data = {
     {
       id: 3,
       time: "T+1.00s",
-      title: "Child Apps Generated",
-      lesson: "ArgoCD automatically creates the child applications in the cluster via the K8s API.",
+      title: "Children appear",
+      lesson: "ArgoCD creates every app on the list for you.",
       activeNodes: ["app-controller", "k8s-api"],     // <--- New: Lights up K8s API
       activeEdge: "controller-k8s",                   // <--- New: Highlights the line to K8s                 // <--- Old
       inspector: { 
