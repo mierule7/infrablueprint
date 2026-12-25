@@ -44,7 +44,7 @@ export default function Guide({ data, index, setIndex, onQuiz }) {
     <main className="flex-1 overflow-y-auto p-3 flex flex-col gap-3 font-sans">
       <div className="h-[45vh] shrink-0 bg-gray-800 rounded-lg">
         <ReactFlowProvider>
-          <TopologyMap step={step} visibleNodes={data.visibleNodes} onPick={setPicked} />
+          <TopologyMap step={step} layout={data.layout} onPick={setPicked} />
         </ReactFlowProvider>
       </div>
       <p className="text-center text-sm text-yellow-300" aria-live="polite">

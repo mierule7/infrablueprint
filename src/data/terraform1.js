@@ -1,6 +1,6 @@
 export const terraform1Data = {
   title: "Module 1: The Terraform Apply Lifecycle",
-  visibleNodes: ["laptop", "github", "ci-runner", "terraform", "aws", "terraform-state"],
+  layout: { laptop:[0,0], github:[1,0], 'ci-runner':[2,0], terraform:[2,1], aws:[1,1], 'terraform-state':[2,2] },
   steps: [
     {
       id: 1,

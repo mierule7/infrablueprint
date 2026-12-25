@@ -3,25 +3,25 @@ import '@xyflow/react/dist/style.css';
 import CustomNode from './CustomNode'; 
 
 const baseNodes = [
-  { id: 'laptop', position: { x: 0, y: 100 }, data: { label: 'Developer', icon: '💻' } },
-  { id: 'github', position: { x: 200, y: 100 }, data: { label: 'GitHub', icon: '🐙' } },
-  { id: 'repo-server', position: { x: 400, y: 0 }, data: { label: 'Repo Server', icon: '📦' } },
-  { id: 'app-controller', position: { x: 400, y: 200 }, data: { label: 'App Controller', icon: '🧠' } },
-  { id: 'k8s-api', position: { x: 600, y: 100 }, data: { label: 'K8s API', icon: '☸️' } },
-  { id: 'worker', position: { x: 800, y: 100 }, data: { label: 'Worker Node', icon: '⚙️' } },
-  { id: 'eso', position: { x: 800, y: 0 }, data: { label: 'ESO', icon: '🔐' } },
-  { id: 'vault', position: { x: 1000, y: 0 }, data: { label: 'Vault', icon: '🏦' } },
-  { id: 'pod', position: { x: 1000, y: 200 }, data: { label: 'Pod', icon: '📦' } },
+  { id: 'laptop', data: { label: 'Developer', icon: '💻' } },
+  { id: 'github', data: { label: 'GitHub', icon: '🐙' } },
+  { id: 'repo-server', data: { label: 'Repo Server', icon: '📦' } },
+  { id: 'app-controller', data: { label: 'App Controller', icon: '🧠' } },
+  { id: 'k8s-api', data: { label: 'K8s API', icon: '☸️' } },
+  { id: 'worker', data: { label: 'Worker Node', icon: '⚙️' } },
+  { id: 'eso', data: { label: 'ESO', icon: '🔐' } },
+  { id: 'vault', data: { label: 'Vault', icon: '🏦' } },
+  { id: 'pod', data: { label: 'Pod', icon: '📦' } },
   
   // Module 4 nodes: Spread out further to the right to prevent overlap
-  { id: 'rollout-controller', position: { x: 800, y: 0 }, data: { label: 'Rollout Controller', icon: '🚀' } },
-  { id: 'ingress', position: { x: 1150, y: 0 }, data: { label: 'Ingress (Traffic)', icon: '🌐' } },
-  { id: 'prometheus', position: { x: 1150, y: 200 }, data: { label: 'Prometheus', icon: '📊' } },
+  { id: 'rollout-controller', data: { label: 'Rollout Controller', icon: '🚀' } },
+  { id: 'ingress', data: { label: 'Ingress (Traffic)', icon: '🌐' } },
+  { id: 'prometheus', data: { label: 'Prometheus', icon: '📊' } },
   // Module 6 (Terraform) nodes
-  { id: 'ci-runner', position: { x: 800, y: 100 }, data: { label: 'CI Runner', icon: '⚙️' } },
-  { id: 'terraform', position: { x: 1000, y: 0 }, data: { label: 'Terraform', icon: '🟣' } },
-  { id: 'aws', position: { x: 1000, y: 200 }, data: { label: 'AWS Cloud', icon: '☁️' } },
-  { id: 'terraform-state', position: { x: 1200, y: 100 }, data: { label: 'State File', icon: '📄' } },
+  { id: 'ci-runner', data: { label: 'CI Runner', icon: '⚙️' } },
+  { id: 'terraform', data: { label: 'Terraform', icon: '🟣' } },
+  { id: 'aws', data: { label: 'AWS Cloud', icon: '☁️' } },
+  { id: 'terraform-state', data: { label: 'State File', icon: '📄' } },
 ];
 
 const baseEdges = [
@@ -48,28 +48,37 @@ const baseEdges = [
 
 const nodeTypes = { custom: CustomNode };
 
-export default function TopologyMap({ step, visibleNodes, onPick }) {
-  const nodesToShow = visibleNodes 
-    ? baseNodes.filter(n => visibleNodes.includes(n.id)) 
-    : baseNodes;
+// Pick the sides of two boxes that face each other, so lines take the short way.
+function sides([sx, sy], [tx, ty]) {
+  const across = tx > sx ? ['r', 'l'] : ['l', 'r'];
+  const down = ty > sy ? ['b', 't'] : ['t', 'b'];
+  if (sy === ty) return across;
+  if (sx === tx) return down;
+  return [across[0], down[1]];
+}
 
-  const styledNodes = nodesToShow.map(n => ({
+export default function TopologyMap({ step, layout, onPick }) {
+  const styledNodes = baseNodes.filter(n => layout[n.id]).map(n => ({
     ...n,
-    type: 'custom', 
-    data: { 
-      ...n.data, 
-      isActive: step?.activeNodes?.includes(n.id) 
-    }
+    type: 'custom',
+    position: { x: layout[n.id][0] * 260, y: layout[n.id][1] * 130 },
+    data: { ...n.data, isActive: step?.activeNodes?.includes(n.id) },
   }));
 
-  const styledEdges = baseEdges.map(e => ({
-    ...e,
-    animated: e.id === step?.activeEdge,
-    style: { 
-      stroke: e.id === step?.activeEdge ? '#10b981' : '#4b5563', 
-      strokeWidth: 2 
-    }
-  }));
+  const styledEdges = baseEdges.filter(e => layout[e.source] && layout[e.target]).map(e => {
+    const [from, to] = sides(layout[e.source], layout[e.target]);
+    const on = e.id === step?.activeEdge;
+    const color = on ? '#10b981' : '#4b5563';
+    return {
+      ...e,
+      sourceHandle: 's-' + from,
+      targetHandle: 't-' + to,
+      animated: on,
+      zIndex: on ? 1 : 0,
+      markerEnd: { type: MarkerType.ArrowClosed, color },
+      style: { stroke: color, strokeWidth: on ? 3 : 2 },
+    };
+  });
 
   return (
     <ReactFlow 

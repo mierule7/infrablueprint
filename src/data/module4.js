@@ -1,6 +1,6 @@
 export const module4Data = {
   title: "Module 4: Progressive Delivery (Canary)",
-  visibleNodes: ["app-controller", "k8s-api", "rollout-controller", "ingress", "prometheus"],
+  layout: { 'app-controller':[0,0], 'k8s-api':[1,0], 'rollout-controller':[1,1], ingress:[2,1], prometheus:[2,2] },
   steps: [
     {
       id: 1,

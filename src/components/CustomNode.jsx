@@ -1,5 +1,7 @@
 import { Handle, Position } from '@xyflow/react';
 
+const SIDES = { l: Position.Left, r: Position.Right, t: Position.Top, b: Position.Bottom };
+
 export default function CustomNode({ data }) {
   const isActive = data.isActive;
 
@@ -10,9 +12,6 @@ export default function CustomNode({ data }) {
         ? 'bg-blue-900/40 border-blue-500 shadow-[0_0_20px_rgba(59,130,246,0.6)] scale-105' 
         : 'bg-gray-800/90 border-gray-600 hover:border-gray-400'}
     `}>
-      {/* Left connection point */}
-      <Handle type="target" position={Position.Left} className="bg-gray-500! w-2! h-2! border-0!" />
-      
       {/* Icon */}
       <div className={`text-2xl transition-transform duration-300 ${isActive ? 'scale-125' : ''}`}>
         {data.icon}
@@ -23,8 +22,9 @@ export default function CustomNode({ data }) {
         {data.label}
       </div>
 
-      {/* Right connection point */}
-      <Handle type="source" position={Position.Right} className="bg-gray-500! w-2! h-2! border-0!" />
+      {Object.entries(SIDES).flatMap(([key, side]) => ['source', 'target'].map((type) => (
+        <Handle key={type[0] + key} id={`${type[0]}-${key}`} type={type} position={side} className="opacity-0!" />
+      )))}
     </div>
   );
 }

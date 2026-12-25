@@ -1,6 +1,6 @@
 export const module5Data = {
   title: "Module 5: Template Rendering (Helm/Kustomize)",
-  visibleNodes: ["laptop", "github", "repo-server", "app-controller", "k8s-api", "worker"],
+  layout: { laptop:[0,0], github:[1,0], 'repo-server':[2,0], 'app-controller':[2,1], 'k8s-api':[1,1], worker:[0,1] },
   steps: [
     {
       id: 1,

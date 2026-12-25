@@ -1,6 +1,6 @@
 export const module2Data = {
   title: "Module 2: The App of Apps Pattern",
-  visibleNodes: ["laptop", "github", "repo-server", "app-controller", "k8s-api"], // <--- Add this line!
+  layout: { laptop:[0,0], github:[1,0], 'repo-server':[2,0], 'app-controller':[2,1], 'k8s-api':[1,1] },
   steps: [
     {
       id: 1,

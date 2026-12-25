@@ -1,6 +1,6 @@
 export const module3Data = {
   title: "Module 3: DevSecOps - Secure Secret Management",
-  visibleNodes: ["laptop", "github", "repo-server", "app-controller", "k8s-api", "eso", "vault", "pod"],
+  layout: { laptop:[0,0], github:[1,0], 'repo-server':[2,0], 'app-controller':[2,1], 'k8s-api':[1,1], eso:[1,2], vault:[2,2], pod:[0,2] },
   steps: [
     {
       id: 1,
