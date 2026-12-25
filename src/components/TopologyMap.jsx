@@ -40,6 +40,8 @@ const baseEdges = [
   { id: 'ingress-prometheus', source: 'ingress', target: 'prometheus', markerEnd: { type: MarkerType.ArrowClosed }, type: 'smoothstep' },
   { id: 'prometheus-rollout', source: 'prometheus', target: 'rollout-controller', markerEnd: { type: MarkerType.ArrowClosed }, type: 'smoothstep' },
   // Terraform Edges
+  { id: 'laptop-terraform', source: 'laptop', target: 'terraform', markerEnd: { type: MarkerType.ArrowClosed }, type: 'smoothstep' },
+  { id: 'laptop-aws', source: 'laptop', target: 'aws', markerEnd: { type: MarkerType.ArrowClosed }, type: 'smoothstep' },
   { id: 'github-ci', source: 'github', target: 'ci-runner', markerEnd: { type: MarkerType.ArrowClosed }, type: 'smoothstep' },
   { id: 'ci-terraform', source: 'ci-runner', target: 'terraform', markerEnd: { type: MarkerType.ArrowClosed }, type: 'smoothstep' },
   { id: 'terraform-aws', source: 'terraform', target: 'aws', markerEnd: { type: MarkerType.ArrowClosed }, type: 'smoothstep' },

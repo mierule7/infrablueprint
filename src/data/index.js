@@ -4,6 +4,7 @@ import { module3Data } from './module3';
 import { module4Data } from './module4';
 import { module5Data } from './module5';
 import { terraform1Data } from './terraform1'; // <--- Add this
+import { terraform2Data } from './terraform2';
 
 export const topics = [
   {
@@ -19,7 +20,8 @@ export const topics = [
   {
     name: "Terraform", 
     modules: [
-      { id: 6, title: "Module 1: The Apply Lifecycle", data: terraform1Data } // <--- Replaced placeholder
+      { id: 6, title: "Module 1: The Apply Lifecycle", data: terraform1Data },
+      { id: 7, title: "Module 2: State, Locking and Drift", data: terraform2Data } // <--- Replaced placeholder
     ]
   },
   {
